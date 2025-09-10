@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitar Cotización - Tu Casa al 100</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Tu Casa al 100</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Inicio</a>
+      <a href="{{ url_for('servicios') }}">Servicios</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Solicita tu Cotización</h2>
+    <form action="{{ url_for('enviar') }}" method="POST" enctype="multipart/form-data">
+      <label for="servicio">Tipo de servicio:</label>
+      <select name="servicio" id="servicio" required>
+        <option value="">Selecciona...</option>
+        <option value="Carpintería">Carpintería</option>
+        <option value="Plomería">Plomería</option>
+        <option value="Albañilería">Albañilería</option>
+      </select>
+
+      <label for="descripcion">Descripción del problema:</label>
+      <textarea name="descripcion" id="descripcion" rows="4" required></textarea>
+
+      <label for="foto">Subir fotografía (opcional):</label>
+      <input type="file" name="foto" id="foto" accept="image/*">
+
+      <label for="direccion">Dirección del domicilio:</label>
+      <input type="text" name="direccion" id="direccion" required>
+
+      <label for="telefono">Teléfono (WhatsApp):</label>
+      <input type="text" name="telefono" id="telefono" required>
+
+      <button type="submit">Enviar Cotización</button>
+    </form>
+  </main>
+</body>
+</html>

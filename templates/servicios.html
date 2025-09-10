@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Servicios - Tu Casa al 100</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Tu Casa al 100</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Inicio</a>
+      <a href="{{ url_for('servicios') }}">Servicios</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Nuestros Servicios</h2>
+    <h3>Kit Base</h3>
+    <ul>
+      <li>Pintura de muros interiores — $2,800 - $10,000</li>
+      <li>Lavado de tinaco (hasta 1,000 L) — $800 - $1,000</li>
+      <li>Impermeabilización ligera — $63 - $111 por m²</li>
+      <li>Limpieza profunda de baño — $500 - $1,500</li>
+      <li>Revisión visual general — $500 - $1,000</li>
+    </ul>
+
+    <h3>Kit Intermedio</h3>
+    <ul>
+      <li>Revisión e instalación de focos — $650 - $1,200</li>
+      <li>Reparación de fugas menores — $500 - $1,500</li>
+      <li>Sellado de juntas o ventanas — $600 - $1,000</li>
+      <li>Limpieza profunda de cocina — $800 - $1,500</li>
+      <li>Diagnóstico completo digital — $1,000 - $3,000</li>
+    </ul>
+
+    <h3>Kit Avanzado</h3>
+    <ul>
+      <li>Revisión y corrección de tomas eléctricas — $650 - $1,200</li>
+      <li>Sustitución de mezcladoras o llaves — $1,500 - $3,000</li>
+      <li>Reparación de fuga en pared — $1,000 - $5,000</li>
+      <li>Impermeabilización profesional — $111 por m²</li>
+      <li>Revisión técnica con sensores — $1,000 - $3,000</li>
+    </ul>
+
+    <h3>Servicios Especializados</h3>
+    <ul>
+      <li>Instalación de calentadores de agua — $2,000 - $8,000</li>
+      <li>Reparación de inodoros — $1,600 - $3,800</li>
+      <li>Destape de tuberías — $800 - $1,900</li>
+      <li>Reparación de enchufes — $650 - $1,200</li>
+      <li>Cambio de instalación eléctrica — $5,500 aprox.</li>
+      <li>Reparación de electrodomésticos — $500 - $4,000</li>
+      <li>Reparación de persianas — $350 - $800</li>
+      <li>Limpieza de cisternas — $1,000 - $2,000</li>
+      <li>Desinfección adicional — desde $200</li>
+      <li>Limpieza ecológica — desde $1,200</li>
+    </ul>
+  </main>
+</body>
+</html>

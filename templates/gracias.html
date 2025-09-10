@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gracias - Tu Casa al 100</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h2>¡Gracias por tu solicitud!</h2>
+    <p>Tu cotización se ha registrado con éxito.</p>
+    <p>Pronto nos pondremos en contacto contigo vía WhatsApp al <strong>{{ telefono }}</strong>.</p>
+    <a href="{{ url_for('index') }}">Volver al inicio</a>
+  </main>
+</body>
+</html>
