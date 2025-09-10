@@ -54,29 +54,43 @@
     {% if cotizaciones %}
       <table>
         <tr>
-          <th>Fecha</th>
-          <th>Servicio</th>
-          <th>Descripción</th>
-          <th>Dirección</th>
-          <th>Teléfono</th>
-          <th>Foto</th>
-        </tr>
-        {% for c in cotizaciones %}
-        <tr>
-          <td>{{ c[0] }}</td>
-          <td>{{ c[1] }}</td>
-          <td>{{ c[2] }}</td>
-          <td>{{ c[3] }}</td>
-          <td>{{ c[4] }}</td>
-          <td>
-            {% if c[5] %}
-              <img src="{{ url_for('static', filename='uploads/' + c[5]) }}">
-            {% else %}
-              Sin foto
-            {% endif %}
-          </td>
-        </tr>
-        {% endfor %}
+  <th>Fecha</th>
+  <th>Nombre</th>
+  <th>Correo</th>
+  <th>Teléfono</th>
+  <th>Calle y número</th>
+  <th>Colonia</th>
+  <th>Código Postal</th>
+  <th>Delegación/Municipio</th>
+  <th>Horario</th>
+  <th>Servicio</th>
+  <th>Descripción</th>
+  <th>Foto</th>
+</tr>
+
+{% for c in cotizaciones %}
+<tr>
+  <td>{{ c[0] }}</td>
+  <td>{{ c[1] }}</td>
+  <td>{{ c[2] }}</td>
+  <td>{{ c[3] }}</td>
+  <td>{{ c[4] }}</td>
+  <td>{{ c[5] }}</td>
+  <td>{{ c[6] }}</td>
+  <td>{{ c[7] }}</td>
+  <td>{{ c[8] }}</td>
+  <td>{{ c[9] }}</td>
+  <td>{{ c[10] }}</td>
+  <td>
+    {% if c[11] %}
+      <img src="{{ url_for('static', filename='uploads/' + c[11]) }}" width="100">
+    {% else %}
+      Sin foto
+    {% endif %}
+  </td>
+</tr>
+{% endfor %}
+
       </table>
     {% else %}
       <p>No hay cotizaciones registradas aún.</p>

@@ -17,6 +17,36 @@
   <main>
     <h2>Solicita tu Cotización</h2>
     <form action="{{ url_for('enviar') }}" method="POST" enctype="multipart/form-data">
+
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" name="nombre" id="nombre" required>
+
+      <label for="correo">Correo electrónico:</label>
+      <input type="email" name="correo" id="correo">
+
+      <label for="telefono">Teléfono (WhatsApp):</label>
+      <input type="text" name="telefono" id="telefono" required>
+
+      <h3>Dirección</h3>
+      <label for="calle">Calle y número:</label>
+      <input type="text" name="calle" id="calle" required>
+
+      <label for="colonia">Colonia:</label>
+      <input type="text" name="colonia" id="colonia" required>
+
+      <label for="cp">Código Postal:</label>
+      <input type="text" name="cp" id="cp" required>
+
+      <label for="delegacion">Delegación/Municipio:</label>
+      <input type="text" name="delegacion" id="delegacion" required>
+
+      <label for="horario">Horario preferido de atención:</label>
+      <select name="horario" id="horario">
+        <option value="Mañana (8-12)">Mañana (8-12)</option>
+        <option value="Tarde (12-18)">Tarde (12-18)</option>
+        <option value="Noche (18-21)">Noche (18-21)</option>
+      </select>
+
       <label for="servicio">Tipo de servicio:</label>
       <select name="servicio" id="servicio" required>
         <option value="">Selecciona...</option>
@@ -30,12 +60,6 @@
 
       <label for="foto">Subir fotografía (opcional):</label>
       <input type="file" name="foto" id="foto" accept="image/*">
-
-      <label for="direccion">Dirección del domicilio:</label>
-      <input type="text" name="direccion" id="direccion" required>
-
-      <label for="telefono">Teléfono (WhatsApp):</label>
-      <input type="text" name="telefono" id="telefono" required>
 
       <button type="submit">Enviar Cotización</button>
     </form>
