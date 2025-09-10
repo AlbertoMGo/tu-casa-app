@@ -33,5 +33,50 @@ def enviar():
 
     return render_template("gracias.html", telefono=telefono)
 
+
+@app.route("/admin/cotizaciones")
+def ver_cotizaciones():
+    cotizaciones = []
+    import csv
+    try:
+        with open("cotizaciones.csv", newline="", encoding="utf-8") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                cotizaciones.append(row)
+    except FileNotFoundError:
+        cotizaciones = []
+    return render_template("admin_cotizaciones.html", cotizaciones=cotizaciones)
+
+from flask import send_file
+
+@app.route("/admin/descargar_csv")
+def descargar_csv():
+    return send_file("cotizaciones.csv", as_attachment=True)
+import zipfile
+import io
+
+@app.route("/admin/descargar_zip")
+def descargar_zip():
+    import zipfile, io
+
+    memoria = io.BytesIO()
+    with zipfile.ZipFile(memoria, "w") as z:
+        # Agregar el CSV en la raíz
+        if os.path.exists("cotizaciones.csv"):
+            z.write("cotizaciones.csv", arcname="cotizaciones.csv")
+
+        # Agregar fotos en la carpeta "fotos/"
+        uploads_folder = os.path.join("static", "uploads")
+        if os.path.exists(uploads_folder):
+            for archivo in os.listdir(uploads_folder):
+                ruta = os.path.join(uploads_folder, archivo)
+                if os.path.isfile(ruta):
+                    z.write(ruta, arcname=f"fotos/{archivo}")
+
+    memoria.seek(0)
+    return send_file(memoria, as_attachment=True, download_name="cotizaciones_y_fotos.zip")
+
+
+
 if __name__ == "__main__":
     app.run(debug=True)

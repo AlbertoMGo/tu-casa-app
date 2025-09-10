@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Histórico de Cotizaciones</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #008080;
+      color: white;
+    }
+    img {
+      max-width: 120px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tu Casa al 100</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Inicio</a>
+      <a href="{{ url_for('servicios') }}">Servicios</a>
+      <a href="{{ url_for('ver_cotizaciones') }}">Cotizaciones</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Histórico de Cotizaciones</h2>
+
+	 <p>
+	    <a href="{{ url_for('descargar_csv') }}">
+	      <button>📥 Descargar CSV</button>
+	    </a>
+	 </p>
+
+	<p>
+  	    <a href="{{ url_for('descargar_zip') }}">
+	    <button>📦 Descargar CSV + Fotos (ZIP)</button>
+	    </a>
+	</p>
+
+
+    {% if cotizaciones %}
+      <table>
+        <tr>
+          <th>Fecha</th>
+          <th>Servicio</th>
+          <th>Descripción</th>
+          <th>Dirección</th>
+          <th>Teléfono</th>
+          <th>Foto</th>
+        </tr>
+        {% for c in cotizaciones %}
+        <tr>
+          <td>{{ c[0] }}</td>
+          <td>{{ c[1] }}</td>
+          <td>{{ c[2] }}</td>
+          <td>{{ c[3] }}</td>
+          <td>{{ c[4] }}</td>
+          <td>
+            {% if c[5] %}
+              <img src="{{ url_for('static', filename='uploads/' + c[5]) }}">
+            {% else %}
+              Sin foto
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No hay cotizaciones registradas aún.</p>
+    {% endif %}
+  </main>
+</body>
+</html>
